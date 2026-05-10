@@ -1,0 +1,241 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer utilities {
+    .animate-spin-slow {
+        animation: spin 3.5s linear infinite;
+    }
+}
+
+@layer components {
+    .pp-map-line {
+        @apply absolute rounded-full;
+        background: linear-gradient(90deg, rgba(0, 168, 255, 0) 0%, rgba(0, 168, 255, 0.9) 45%, rgba(15, 246, 230, 0) 100%);
+        box-shadow: 0 0 24px rgba(0, 168, 255, 0.9);
+        opacity: 0.9;
+    }
+
+    .pp-map-line--r1 {
+        top: 34%;
+        left: 10%;
+        width: 74%;
+        height: 2px;
+        transform: rotate(6deg);
+    }
+
+    .pp-map-line--r2 {
+        top: 52%;
+        left: 12%;
+        width: 70%;
+        height: 2px;
+        transform: rotate(-5deg);
+    }
+
+    .pp-map-line--r3 {
+        top: 64%;
+        left: 20%;
+        width: 58%;
+        height: 2px;
+        transform: rotate(-12deg);
+    }
+
+    .pp-map-line--r4 {
+        top: 28%;
+        left: 28%;
+        width: 48%;
+        height: 2px;
+        transform: rotate(-18deg);
+    }
+
+    .pp-map-line--r5 {
+        top: 44%;
+        left: 30%;
+        width: 46%;
+        height: 2px;
+        transform: rotate(10deg);
+    }
+
+    .pp-map-line--r6 {
+        top: 38%;
+        left: 52%;
+        width: 26%;
+        height: 2px;
+        transform: rotate(36deg);
+    }
+
+    .pp-map-line--r7 {
+        top: 60%;
+        left: 44%;
+        width: 32%;
+        height: 2px;
+        transform: rotate(24deg);
+    }
+
+    .pp-map-pin {
+        @apply absolute flex items-center justify-center;
+    }
+
+    .pp-map-pin::before {
+        content: '';
+        position: absolute;
+        width: 26px;
+        height: 26px;
+        border-radius: 9999px;
+        border: 1px solid rgba(0, 168, 255, 0.6);
+        box-shadow: 0 0 20px rgba(0, 168, 255, 0.9);
+        animation: pp-pin-pulse 2.4s ease-out infinite;
+    }
+
+    .pp-map-pin::after {
+        content: '';
+        position: relative;
+        width: 8px;
+        height: 20px;
+        border-radius: 9999px;
+        background: linear-gradient(to bottom, #0ff6e6, #00a8ff);
+        box-shadow: 0 0 18px rgba(15, 246, 230, 0.9);
+    }
+
+    .pp-map-pin-label {
+        @apply absolute top-7 left-1/2 -translate-x-1/2 text-[9px] font-medium tracking-[0.16em] uppercase text-slate-100 bg-black/70 px-2.5 py-1 rounded-full border border-white/10;
+        backdrop-filter: blur(12px);
+    }
+
+    .pp-traffic-pulse {
+        @apply absolute;
+        width: 46px;
+        height: 46px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, rgba(248, 113, 113, 0.9), rgba(127, 29, 29, 0));
+        animation: pp-traffic 2.8s ease-out infinite;
+    }
+
+    .pp-jeep-ghost {
+        @apply absolute;
+        width: 32px;
+        height: 18px;
+        border-radius: 9999px;
+        background: linear-gradient(to right, rgba(56, 189, 248, 0.95), rgba(15, 246, 230, 0.2));
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.9);
+        animation: pp-jeep-glide 4.2s linear infinite;
+    }
+
+    .pp-jeep-ghost.delay-150 {
+        animation-delay: 0.15s;
+    }
+
+    .pp-jeep-ghost.delay-300 {
+        animation-delay: 0.3s;
+    }
+
+    .pp-destination-card {
+        @apply relative rounded-2xl border border-white/10 bg-white/5 backdrop-blur-2xl overflow-hidden;
+        box-shadow: 0 0 24px rgba(15, 23, 42, 0.9);
+        transform-style: preserve-3d;
+        transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease, background-color 260ms ease;
+    }
+
+    .pp-destination-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 10% 0%, rgba(0, 168, 255, 0.42), transparent 55%),
+            radial-gradient(circle at 90% 100%, rgba(15, 246, 230, 0.3), transparent 60%);
+        opacity: 0;
+        transition: opacity 260ms ease;
+        pointer-events: none;
+    }
+
+    .pp-destination-card:hover {
+        transform: translateY(-4px) rotateX(4deg) rotateY(-2deg);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 168, 255, 0.5);
+        border-color: rgba(56, 189, 248, 0.6);
+        background-color: rgba(15, 23, 42, 0.9);
+    }
+
+    .pp-destination-card:hover::before {
+        opacity: 0.7;
+    }
+
+    .pp-destination-inner {
+        @apply relative p-4 sm:p-5;
+    }
+
+    .pp-route-card {
+        position: relative;
+        transform-style: preserve-3d;
+        animation: pp-route-enter 480ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+        animation-delay: var(--pp-delay, 0ms);
+    }
+
+    .pp-route-card-inner {
+        @apply rounded-2xl border border-white/10 bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-slate-900/95 p-4 sm:p-5;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 168, 255, 0.4);
+    }
+}
+
+@keyframes pp-pin-pulse {
+    0% {
+        transform: scale(0.5);
+        opacity: 0.9;
+    }
+    80% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+@keyframes pp-traffic {
+    0% {
+        transform: scale(0.2);
+        opacity: 0.9;
+    }
+    50% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+@keyframes pp-jeep-glide {
+    0% {
+        transform: translateX(-10px);
+        opacity: 0.7;
+    }
+    70% {
+        transform: translateX(16px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(22px);
+        opacity: 0;
+    }
+}
+
+@keyframes pp-route-enter {
+    0% {
+        transform: translateY(14px) scale(0.96);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
